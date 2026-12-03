@@ -183,7 +183,7 @@ src/main/java/ru/shortener/
 
 Проверяются уникальность для разных пользователей и повторных запросов, последний допустимый переход, конкурентные вызовы, отказ браузера, точная граница TTL, несколько интервалов TTL, права владельца, восстановление после перезапуска, порча файла, откат операции, блокировка второго экземпляра, конфигурация, фоновое удаление, повтор после ошибки и сценарии CLI.
 
-GitHub Actions (`.github/workflows/ci.yml`) запускает `clean verify` на Windows и Ubuntu при push и pull request, сохраняет отчёты тестов. До публикации в GitHub удалённый workflow не запускается. Локальная проверка не заменяет подтверждение успешного запуска Actions.
+GitHub Actions (`.github/workflows/ci.yml`) запускает `clean verify` на Windows и Ubuntu при push и pull request, сохраняет отчёты тестов. После публикации сборка, все 63 теста и Spotless успешно прошли на обеих системах. [Подтверждённый запуск Actions](https://github.com/eternal-git-dev/url-shortener/actions/runs/47173836321).
 
 Фактические результаты и сопоставление всем 15 критериям: [docs/verification.md](docs/verification.md).
 
@@ -197,6 +197,6 @@ GitHub Actions (`.github/workflows/ci.yml`) запускает `clean verify` н
 
 ## Сдача проекта
 
-Локальный Git-репозиторий готов к публикации. Удалённый репозиторий не создаётся автоматически. После выбора аккаунта и видимости создайте пустой репозиторий GitHub, добавьте его адрес как `origin`, отправьте ветку `main`, проверьте результат Actions и передайте ссылку через форму сдачи. Локальный файл `data/state.json` и результаты сборки исключены из Git.
+Проект опубликован в публичном репозитории [eternal-git-dev/url-shortener](https://github.com/eternal-git-dev/url-shortener). Ветка `main` отправлена в `origin`, сборка, тесты и Spotless в GitHub Actions прошли на Windows и Ubuntu. Передайте ссылку на репозиторий через форму сдачи. Локальный файл `data/state.json` и результаты сборки исключены из Git.
 
 Официальные справочные материалы: [Maven Wrapper](https://maven.apache.org/wrapper/), [Spotless Maven](https://github.com/diffplug/spotless/tree/main/plugin-maven), [Java Desktop](https://docs.oracle.com/en/java/javase/17/docs/api/java.desktop/java/awt/Desktop.html).
